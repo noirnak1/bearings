@@ -539,7 +539,7 @@ var Q=[
 {id:'their',type:'text',title:'What was their first name?',say:'I’ll use their name, so this never feels like a form.',ph:'Their first name'},
 {id:'when',type:'choice',title:function(){return 'When did you lose '+their()+'?'},say:'Some benefits have a clock. I’ll watch it so you don’t have to.',opts:['This week','In the last month','1 to 6 months ago','More than 6 months ago']},
 {id:'kids',type:'choice',inline:true,title:'Are there children under 18 at home?',say:'Children often qualify for a monthly benefit of their own.',opts:['None','1','2','3 or more']},
-{id:'work',type:'yn',title:function(){return 'Did '+their()+' work in the last 10 years?'},say:'Work history opens up Social Security, and often insurance through the job.'},
+{id:'work',type:'yn',title:function(){return 'Did '+their()+' ever work and pay into Social Security?'},say:'Most people have, even if it was years ago. It opens monthly benefits for children, and often a spouse.'},
 {id:'ins',type:'yn',title:function(){return 'Did '+their()+' have life insurance?'},say:'Not sure is a fine answer. There is a free search, and I’ll run it with you.'},
 {id:'mil',type:'yn',title:function(){return 'Did '+their()+' ever serve in the military?'},say:'Veterans’ families have their own benefits, and free help to claim them.'},
 {id:'fault',type:'yn',title:'Was it an accident where someone else may be at fault?',say:'If so, there are deadlines. I’ll point you to the right person.'},
@@ -818,7 +818,7 @@ function res(){var n=their(),R=[
   ['Checking in after you file','Most of the time goes to follow-ups. Bearings remembers what you sent and when, reminds you to check in, and writes out what to say. Every answer goes in your notebook.'],
   ['Something for you','You are allowed to rest. Ask your funeral home or a local hospice about grief groups, since many are free. If it ever feels like too much, you can call or text 988 at any hour.']];
   return '<div class="phead"><div class="col" style="gap:.5rem"><h1>Resources</h1><p class="mut big" style="max-width:42rem">Short, plain answers. Nothing you have to study.</p></div></div><div class="col" style="gap:.8rem">'+R.map(function(r){return '<details class="faq"><summary>'+r[0]+'</summary><p>'+r[1]+'</p></details>'}).join('')+'</div><div class="row"><button class="btn sec" data-act="tab" data-tab="plan">'+ic('map',1.3)+' See which steps go to a specialist</button></div>'}
-function profile(){var a=S.a,rows=[['Your name',a.name],['You lost',a.who],['Their name',a.their],['When',a.when],['Children under 18 at home',a.kids],['Worked in the last 10 years',a.work],['Life insurance',a.ins],['Military service',a.mil],['Someone else may be at fault',a.fault]];
+function profile(){var a=S.a,rows=[['Your name',a.name],['You lost',a.who],['Their name',a.their],['When',a.when],['Children under 18 at home',a.kids],['Paid into Social Security',a.work],['Life insurance',a.ins],['Military service',a.mil],['Someone else may be at fault',a.fault]];
   return '<div class="phead"><h1>Your profile</h1></div><section class="card col" style="gap:.1rem"><h2 style="margin-bottom:.5rem">What you told us</h2>'+rows.map(function(r){return '<div class="frow"><span>'+r[0]+'</span><b>'+esc(r[1]||'Not answered')+'</b></div>'}).join('')+'<div class="row" style="padding-top:1rem"><button class="btn sec" data-act="edit">Change my answers</button></div></section><section class="card col"><h2>Your people</h2>'+(S.helpers.length?helperChips():'<p class="mut">Nobody added yet.</p>')+'<div class="row"><button class="btn sec sm" data-act="tab" data-tab="people">Open Community</button></div></section>'}
 function sw(act,on,label,sub){return '<div class="toggle"><div><b>'+label+'</b><div class="mut small">'+sub+'</div></div><button class="sw" role="switch" aria-checked="'+!!on+'" aria-label="'+label+'" data-act="'+act+'"></button></div>'}
 function settings(){
@@ -2059,7 +2059,7 @@ function notifyLine(){var how=S.remind==='Both'?'text and email':String(S.remind
     '<div class="row between notify"><span class="mut small">'+ic('bell',1)+' I notify you by '+how+' before every deadline'+(S.backup?'. '+esc(S.backup)+' gets a copy, so nothing rides on you alone.':'.')+'</span><button class="btn ghost sm" data-act="tab" data-tab="pack">Open the Pack</button></div>'}
 function today(){return todayV4().replace(/<h3>(\d+) (?:person is|people are) with you<\/h3>/,function(m,n){return '<h3>Your pack: '+n+(n==='1'?' person':' people')+'</h3>'}).replace('<h3>People want to help</h3>','<h3>Start your pack</h3>')}
 function settings(){return settingsV3().replace('<h2>Your people</h2>','<div class="row between"><h2>The Pack</h2><button class="btn sec sm" data-act="tab" data-tab="pack">Open the Pack</button></div>').replace('<button class="btn sec sm" data-act="tab" data-tab="mail">Emails</button>','<button class="btn sec sm" data-act="tab" data-tab="docs">Documents</button><button class="btn sec sm" data-act="tab" data-tab="mail">Drafts</button>')}
-function profile(){var a=S.a,rows=[['Your name',a.name],['Their name',a.their],['When',a.when],['Children under 18 in the family',a.kids],['Worked in the last 10 years',a.work],['Life insurance',a.ins],['Military service',a.mil],['Someone else may be at fault',a.fault]];
+function profile(){var a=S.a,rows=[['Your name',a.name],['Their name',a.their],['When',a.when],['Children under 18 in the family',a.kids],['Paid into Social Security',a.work],['Life insurance',a.ins],['Military service',a.mil],['Someone else may be at fault',a.fault]];
   return '<div class="phead"><h1>Your profile</h1></div><section class="card col" style="gap:.1rem"><h2 style="margin-bottom:.5rem">What you told us</h2>'+rows.map(function(r){return '<div class="frow"><span>'+r[0]+'</span><b>'+esc(r[1]||'Not answered')+'</b></div>'}).join('')+'<div class="row" style="padding-top:1rem"><button class="btn sec" data-act="edit">Change my answers</button></div></section>'+
     '<section class="card col"><h2>You and your family</h2>'+famFields()+'</section>'+
     '<section class="card col"><div class="row between"><h2>The Pack</h2><button class="btn sec sm" data-act="tab" data-tab="pack">Open the Pack</button></div>'+(S.helpers.length?helperChips():'<p class="mut">Nobody added yet.</p>')+'</section>'}
@@ -2100,6 +2100,25 @@ A.pkgive=function(d){var s=pkOpen()[0]||plan().filter(function(q){return st(q.id
 A.setupnext=function(){readMore();if((S.setup||0)<4){S.setup=(S.setup||0)+1;render();return}goBuild()};
 A.setupback=function(){readMore();if(S.setup>0){S.setup--;render()}else{S.view='free';render()}};
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){if(e.target.id==='pkin'){e.preventDefault();A.pkadd(S.view==='setup'?{g:'Family'}:{})}else if(e.target.id==='sibin'){e.preventDefault();A.sibadd({u:'1'})}}});
+/* ================= v9: first-visit tips on every tab, and connected accounts in Settings ================= */
+S.tips=S.tips||{};
+var TABTIPS={today:'This page picks one thing for you each day. Read the draft, approve it, done. The rest waits.',
+  cal:'Every deadline we know about is on here. Orange is yours, honey is handed to someone, blue is a reply you are waiting on.',
+  docs:'Add a photo of each paper once. Every form and letter fills in from it, so you never retype a number.',
+  plan:'Three boxes, in order. Money and legal first, because that is where the clocks are. Tap any step to open it, or hand it to someone in your pack.',
+  pack:'Add the people who asked how they can help. Give each one a job and I write the instructions for them.',
+  mail:'Letters and forms, already written from your answers. Read, change a word if you want, approve. Nothing sends without you.',
+  res:'The phone numbers and offices you will actually need, with what to say when you call.',
+  settings:'How often you want to hear from me, who gets copies, and the accounts you can connect so the numbers fill in by themselves.'};
+function tipBar(){S.tips=S.tips||{};if(S.view!=='app'||!TABTIPS[S.tab]||S.tips[S.tab])return '';
+  return '<div class="card sagec row" style="box-shadow:none;gap:.8rem;flex-wrap:nowrap;align-items:flex-start;padding:1rem 1.2rem"><span class="tic honey" style="width:2.6rem;height:2.6rem;flex:none">'+ic('compass',1.3)+'</span><div class="col grow" style="gap:.4rem"><b>First time here</b><span>'+TABTIPS[S.tab]+'</span></div><button class="btn sec sm" data-act="tipok" style="flex:none">Got it</button></div>'}
+A.tipok=function(){S.tips=S.tips||{};S.tips[S.tab]=true;save();render()};
+function connectBlock(){var rows=[['Bank account','So I can spot subscriptions and autopays to cancel, and see what is still coming in.','lock'],['Email','So the letters go out from your own address and replies land back here.','copy'],['Calendar','So every deadline shows up next to the rest of your life.','clock'],['Funeral home','So the death certificates and the service details come in without you retyping them.','doc']];
+  return '<section class="card col"><div class="row between"><h2>Connected accounts</h2><span class="pill plain">Prototype</span></div><p class="mut" style="margin:0">Nothing is connected in this prototype. In the real product each of these fills in numbers and dates so you type less.</p><div class="list">'+rows.map(function(r){return '<div class="li"><span class="row" style="gap:.7rem;flex-wrap:nowrap;min-width:0"><span class="tic sage" style="width:2.6rem;height:2.6rem;flex:none">'+ic(r[2],1.2)+'</span><span class="col" style="gap:.1rem;min-width:0"><b>'+r[0]+'</b><span class="mut small">'+r[1]+'</span></span></span><button class="btn sec sm" disabled>Not connected</button></div>'}).join('')+'</div></section>'}
+(function(){var base=render;render=function(){base();if(S.view!=='app')return;var m=document.querySelector('.main');if(!m)return;
+  var t=tipBar();if(t){var head=m.querySelector('.phead');var d=document.createElement('div');d.innerHTML=t;if(head&&head.nextSibling)m.insertBefore(d.firstChild,head.nextSibling);else m.insertBefore(d.firstChild,m.firstChild)}
+  if(S.tab==='settings'){var c=document.createElement('div');c.innerHTML=connectBlock();m.appendChild(c.firstChild)}}})();
+
 render();
 
 })();
